@@ -1,0 +1,44 @@
+name: Quality Assurance
+
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+env:
+  COMPOSER_CACHE_DIR: /tmp/.composer
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        php: [ '8.2', '8.3', '8.4', '8.5', '8.6' ]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '${{ matrix.php }}'
+          tools: phing:v3
+
+      - name: Cache Composer dependencies
+        uses: actions/cache@v6
+        with:
+          path: ${{ env.COMPOSER_CACHE_DIR }}
+          key: ${{ runner.os }}-composer
+
+      - name: Install dependencies
+        run: phing composer:install
+
+      - name: Check code style
+        run: phing cs:check
+
+      - name: Run PHPUnit tests
+        run: phing phpunit:check
+
+      - name: Run PHPStan analysis
+        run: phing phpstan:check

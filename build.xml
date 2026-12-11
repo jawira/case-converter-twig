@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="case-converter-twig" description="Twig extension for Case-Converter" default="help">
 
-    <target name="qa" depends="php:lint,phpunit:check,phpstan:check"/>
+    <target name="qa" depends="php:lint,cs:check,phpunit:check,phpstan:check"/>
 
     <target name="php:lint">
         <phplint haltonfailure="true" deprecatedAsError="true">
@@ -48,4 +48,5 @@
             <arg value="check"/>
         </exec>
     </target>
+
 </project>

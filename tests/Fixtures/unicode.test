@@ -1,0 +1,12 @@
+--TEST--
+Filters handle non-ASCII characters
+--TEMPLATE--
+{{ 'Ñandú Grís'|to_snake }}
+{{ 'ÉTÉ_ÇA_VA'|from_macro|to_camel }}
+{{ 'straße-öl'|from_kebab|to_title }}
+--DATA--
+return [];
+--EXPECT--
+ñandú_grís
+étéÇaVa
+Straße Öl

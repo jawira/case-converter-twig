@@ -1,0 +1,13 @@
+--TEST--
+Filters applied to template variables
+--TEMPLATE--
+{{ title|to_snake }}
+{{ title|from_auto|to_kebab }}
+{% for item in items %}{{ item|to_macro }}{% if not loop.last %},{% endif %}{% endfor %}
+
+--DATA--
+return ['title' => 'Hello World', 'items' => ['fooBar', 'baz-qux']];
+--EXPECT--
+hello_world
+hello-world
+FOO_BAR,BAZ_QUX

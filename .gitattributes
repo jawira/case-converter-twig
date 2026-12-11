@@ -18,6 +18,13 @@
 /phpunit.xml.dist export-ignore
 /tests            export-ignore
 
-# Configure diff output for .php and .phar files.
-*.php   diff=php
-*.phar  -diff
+# Linux
+* text=auto eol=lf
+
+# Windows
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+
+# Binary
+*.phar  binary
+*.png   binary

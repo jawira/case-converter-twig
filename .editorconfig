@@ -7,7 +7,7 @@ end_of_line              = lf
 insert_final_newline     = true
 ij_visual_guides         = 80, 120
 
-[*.{php, md, json, xml}]
+[*.{php,md,json,xml}]
 indent_size  = 2
 indent_style = space
 

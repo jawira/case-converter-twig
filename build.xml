@@ -1,7 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project name="case-converter-twig" description="Twig extension for Case-Converter" default="help">
 
-  <target name="qa" depends="php:lint,phpunit:check,phpstan:analyze"/>
+  <target name="setup" depends="composer:install"/>
+  <target name="qa" depends="php:lint,cs:check,phpunit:check,phpstan:check"/>
+
+  <target name="composer:install" description="Installs the project dependencies">
+    <exec executable="composer" checkreturn="true" passthru="true">
+      <env key="XDEBUG_MODE" value="off"/>
+      <arg value="install"/>
+      <arg line="--no-interaction --prefer-dist --no-progress --ansi"/>
+    </exec>
+  </target>
 
   <target name="php:lint">
     <phplint haltonfailure="true" deprecatedAsError="true">
@@ -12,7 +21,7 @@
     </phplint>
   </target>
 
-  <target name="phpstan:analyze" description="Analyse at max level">
+  <target name="phpstan:check" description="Analyse at max level">
     <exec executable="vendor/bin/phpstan" passthru="true" checkreturn="true">
       <arg line="--level=max"/>
       <arg value="analyze"/>
@@ -34,4 +43,19 @@
       <env key="XDEBUG_MODE" value="coverage"/>
     </exec>
   </target>
+
+  <target name="cs:fix" description="Fixes code style in src dir.">
+    <exec executable="vendor/bin/php-cs-fixer" passthru="true" checkreturn="true">
+      <arg line="--ansi --no-interaction --verbose"/>
+      <arg value="fix"/>
+    </exec>
+  </target>
+
+  <target name="cs:check" description="Checks if configured files/directories comply with configured rules.">
+    <exec executable="vendor/bin/php-cs-fixer" passthru="true" checkreturn="true">
+      <arg line="--ansi --no-interaction --verbose"/>
+      <arg value="check"/>
+    </exec>
+  </target>
+
 </project>

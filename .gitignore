@@ -1,8 +1,10 @@
-/.idea/
-/.phpunit.cache/
-/vendor/
+/.idea
+/.phpunit.cache
+/resources/report
+/vendor
+/.php-cs-fixer.php
+/.php-cs-fixer.cache
 /.phpunit.result.cache
 /cobertura.xml
 /composer.lock
 /phpunit.result.cache
-/resources/report

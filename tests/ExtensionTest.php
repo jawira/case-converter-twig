@@ -1,4 +1,4 @@
- <?php declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Jawira\CaseConverterTwigTests;
 
@@ -8,6 +8,11 @@ use Twig\Test\IntegrationTestCase;
 
 /**
  * @see https://twig.symfony.com/doc/3.x/advanced.html#testing-an-extension
+ *
+ * @internal
+ *
+ * @author Jawira Portugal <dev@tugal.be>
+ * @copyright © 2021-2026 Jawira Portugal
  */
 #[CoversClass(CaseConverterExtension::class)]
 final class ExtensionTest extends IntegrationTestCase
@@ -19,6 +24,6 @@ final class ExtensionTest extends IntegrationTestCase
 
   protected static function getFixturesDirectory(): string
   {
-    return __DIR__ . '/Fixtures/';
+    return __DIR__.'/Fixtures/';
   }
 }

@@ -36,18 +36,5 @@
     "psr-4": {
       "Jawira\\CaseConverterTwigTests\\": "tests/"
     }
-  },
-  "extra": {
-    "symfony": {
-      "endpoint": [
-        "https://api.github.com/repos/jawira/recipes/contents/index.json",
-        "flex://defaults"
-      ]
-    }
-  },
-  "config": {
-    "allow-plugins": {
-      "ergebnis/composer-normalize": false
-    }
   }
 }

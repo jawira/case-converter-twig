@@ -1,12 +1,13 @@
 🔤 Twig extension for Case Converter
 ====================================
 
-This Twig extension is port from **jawira/case-converter**.
+This Twig extension is a port of
+[**jawira/case-converter**](https://github.com/jawira/case-converter): it lets
+you convert strings between naming conventions (camelCase, snake_case,
+kebab-case…) directly in your Twig templates.
 
 [![Latest Stable Version](https://poser.pugx.org/jawira/case-converter-twig/v)](//packagist.org/packages/jawira/case-converter-twig)
 [![Total Downloads](https://poser.pugx.org/jawira/case-converter-twig/downloads)](//packagist.org/packages/jawira/case-converter-twig)
-[![composer.lock](https://poser.pugx.org/jawira/case-converter-twig/composerlock)](//packagist.org/packages/jawira/case-converter-twig)
-[![.gitattributes](https://poser.pugx.org/jawira/case-converter-twig/gitattributes)](//packagist.org/packages/jawira/case-converter-twig)
 [![License](https://poser.pugx.org/jawira/case-converter-twig/license)](//packagist.org/packages/jawira/case-converter-twig)
 
 Usage
@@ -29,32 +30,43 @@ This library provides the following filters:
 | `from_snake`    | `to_snake`    |
 | `from_title`    | `to_title`    |
 | `from_train`    | `to_train`    |
-| `from_uppder`   |  `to_upper`   |
+| `from_upper`    | `to_upper`    |
 
-Use a `to_*` filter to [automatically](https://jawira.github.io/case-converter/detection-algorithm.html) change the
-casing convention of a *string*:
-
-```twig
-{{ 'welcome-to-the-jungle'|to_camel }}
-
-{# outputs 'welcomeToTheJungle' #}
-```
-
-Optionally, you can call a `from_*` filter to specify the casing convention of input *string*:
+Use a `to_*` filter to change the casing convention of a *string*. The input
+convention
+is [detected automatically](https://jawira.github.io/case-converter/detection-algorithm.html):
 
 ```twig
-{{ 'user.first-name'|from_dot|to_upper }}
-
-{# outputs 'USER FIRST-NAME' #}
+{{ 'welcome-to-the-jungle'|to_camel }}   {# welcomeToTheJungle #}
+{{ 'welcome-to-the-jungle'|to_pascal }}  {# WelcomeToTheJungle #}
+{{ 'welcome-to-the-jungle'|to_snake }}   {# welcome_to_the_jungle #}
+{{ 'welcome-to-the-jungle'|to_macro }}   {# WELCOME_TO_THE_JUNGLE #}
+{{ 'welcome-to-the-jungle'|to_title }}   {# Welcome To The Jungle #}
 ```
+
+When automatic detection is not what you want, call a `from_*` filter first to
+specify the casing convention of the input *string*. Note how the result changes
+depending on which separator is used to split words:
+
+```twig
+{{ 'user.first-name'|to_upper }}           {# USER.FIRST NAME  (detected as kebab case) #}
+{{ 'user.first-name'|from_dot|to_upper }}  {# USER FIRST-NAME  (split on dots) #}
+```
+
+A `from_*` filter must always be followed by a `to_*` filter.
+
+> [!NOTE]
+> Filters only accept strings, any other value (e.g. a number or `null`) throws
+an exception.
 
 How to install
 --------------
 
-Install with Composer:
+Install with Composer in your Symfony project:
 
-```console
-$ composer require jawira/case-converter-twig
+```shell
+composer config extra.symfony.allow-contrib true
+composer require jawira/case-converter-twig
 ```
 
 If you are not using Symfony Flex, you also have to register the extension:
@@ -70,7 +82,10 @@ services:
 Contributing
 ------------
 
-If you liked this project, ⭐ [star it on GitHub](https://github.com/jawira/case-converter-twig).
+* If you liked this project,
+  ⭐ [star it on GitHub](https://github.com/jawira/case-converter-twig).
+* [Create an issue](https://github.com/jawira/case-converter-twig/issues) to
+  report a bug.
 
 License
 -------

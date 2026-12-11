@@ -7,7 +7,7 @@ end_of_line              = lf
 insert_final_newline     = true
 ij_visual_guides         = 80, 120
 
-[*.{php,md,json,xml}]
+[*.{php,json,xml}]
 indent_size  = 2
 indent_style = space
 
@@ -16,3 +16,6 @@ ij_editorconfig_align_group_field_declarations     = true
 ij_editorconfig_spaces_around_assignment_operators = true
 ij_editorconfig_space_before_comma                 = false
 ij_editorconfig_space_after_comma                  = true
+
+[*.md]
+max_line_length = 80

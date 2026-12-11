@@ -4,7 +4,6 @@ namespace Jawira\CaseConverterTwig;
 
 use Exception;
 use Jawira\CaseConverter\CaseConverter;
-use Jawira\CaseConverter\CaseConverterException;
 use Jawira\CaseConverter\Convert;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
@@ -27,29 +26,29 @@ class CaseConverterExtension extends AbstractExtension
   }
 
   /**
-   * @param string                    $value
-   * @param array<int,Convert|string> $arguments
+   * @param string               $value
+   * @param list<Convert|string> $arguments
    *
    * @return string
-   *
-   * @throws CaseConverterException
-   * @throws Exception
    */
   public function __call($value, $arguments)
   {
-    /** @var Convert|string $input */
+    /** @var Convert|scalar $input */
     $input = reset($arguments);
     $convert = is_string($input) ? $this->cc->convert($input) : $input;
     if (!$convert instanceof Convert) {
       throw new Exception('Invalid value to convert.');
     }
 
-    return $convert->{$value}();
+    /** @var string $result */
+    $result = $convert->{$value}();
+
+    return $result;
   }
 
   public function getFilters(): array
   {
-    /** @var array<string, callable> $filters */
+    /** @var list<string> $filters */
     $filters = [
       'to_ada',
       'to_camel',
@@ -80,7 +79,7 @@ class CaseConverterExtension extends AbstractExtension
       'from_upper',
     ];
 
-    $mapper = function ($filter) {
+    $mapper = function (string $filter): TwigFilter {
       $method = $this->cc->convert($filter)->toCamel();
 
       /** @var callable $callback */

@@ -1,8 +1,8 @@
 🔤 Twig extension for Case Converter
 ====================================
 
-This Twig extension is a port of [
-**jawira/case-converter**](https://github.com/jawira/case-converter): it lets
+This Twig extension is a port of
+[**jawira/case-converter**](https://github.com/jawira/case-converter): it lets
 you convert strings between naming conventions (camelCase, snake_case,
 kebab-case…) directly in your Twig templates.
 

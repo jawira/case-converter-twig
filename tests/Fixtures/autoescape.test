@@ -1,0 +1,10 @@
+--TEST--
+Filter output is HTML-escaped
+--TEMPLATE--
+{{ '<b>foo bar</b>'|to_kebab }}
+{{ 'foo&bar baz'|to_snake }}
+--DATA--
+return [];
+--EXPECT--
+&lt;b&gt;foo-bar&lt;/b&gt;
+foo&amp;bar_baz

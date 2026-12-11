@@ -1,0 +1,12 @@
+--TEST--
+Chaining multiple "to_*" filters
+--TEMPLATE--
+{{ 'fooBarBaz'|to_snake|to_kebab }}
+{{ 'foo bar baz'|to_pascal|to_macro }}
+{{ 'FooBarBaz'|from_pascal|to_snake|from_snake|to_dot }}
+--DATA--
+return [];
+--EXPECT--
+foo-bar-baz
+FOO_BAR_BAZ
+foo.bar.baz

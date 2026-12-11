@@ -1,0 +1,8 @@
+--TEST--
+Non-string values throw an exception
+--TEMPLATE--
+{{ value|to_snake }}
+--DATA--
+return ['value' => 123];
+--EXCEPTION--
+Twig\Error\RuntimeError: An exception has been thrown during the rendering of a template ("Invalid value to convert.") in "index.twig" at line 2.

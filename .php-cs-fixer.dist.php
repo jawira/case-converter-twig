@@ -26,7 +26,6 @@ $rules = [
 $finder = Finder::create()
   ->in([__DIR__.'/src', __DIR__.'/tests'])
   ->name('*.php')
-  ->append([__FILE__])
 ;
 
 return (new Config())

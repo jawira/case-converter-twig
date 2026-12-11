@@ -10,30 +10,29 @@
   ],
   "authors": [
     {
-      "name": "jawira",
+      "name": "Jawira Portugal",
       "email": "dev@tugal.be"
     }
   ],
   "require": {
-    "php": ">=7.1.3",
+    "php": "^8.2",
     "jawira/case-converter": "^3.4",
     "twig/twig": "^2.4 || ^3.0"
   },
   "require-dev": {
-    "ergebnis/composer-normalize": "^2.14",
     "jawira/skeleton": "^2.16",
-    "phpstan/phpstan": "^0.12.95",
-    "phpunit/phpunit": "^9.5",
-    "symfony/phpunit-bridge": "^4.4.9 || ^5.0.9 || ^6.0"
+    "phpstan/phpstan": "^2",
+    "phpunit/phpunit": "^11.5",
+    "symfony/phpunit-bridge": "^8.0"
   },
   "autoload": {
     "psr-4": {
       "Jawira\\CaseConverterTwig\\": "src/"
     }
   },
-  "config": {
-    "allow-plugins": {
-      "ergebnis/composer-normalize": true
+  "autoload-dev": {
+    "psr-4": {
+      "Jawira\\CaseConverterTwigTests\\": "tests/"
     }
   },
   "extra": {
@@ -42,6 +41,11 @@
         "https://api.github.com/repos/jawira/recipes/contents/index.json",
         "flex://defaults"
       ]
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "ergebnis/composer-normalize": false
     }
   }
 }
